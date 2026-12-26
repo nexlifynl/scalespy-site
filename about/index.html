@@ -7,17 +7,40 @@
 <meta name="description" content="Who is behind Scalespy and what it does.">
 <link rel="icon" href="/icon.svg">
 <style>
-body{font:18px/1.6 system-ui,sans-serif;max-width:40rem;margin:0 auto;padding:12vh 1.25rem;color:#1a0f1f;background:#fff5f3}
-h1{font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.05;letter-spacing:-.03em;margin:0 0 1.5rem}h2{font-size:1.3rem;margin:2.5rem 0 .5rem}p{margin:0 0 1rem}a{color:inherit}
+@font-face{font-family:Display;src:url(/fonts/funnel-display.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:Sans;src:url(/fonts/funnel-sans.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{--plum:#1a0f1f;--rose:#ff8fa3;--ink:#fff5f3;--soft:#c9b6cf;--pad:max(6vw,20px)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--plum);color:var(--ink);font:18px/1.6 Sans,system-ui,sans-serif}
+h1,h2{font-family:Display,system-ui,sans-serif;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+a{color:inherit;text-underline-offset:4px}a:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:4px}
+.hero{background:var(--rose);color:var(--plum);padding:0 var(--pad);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:5vw;overflow:hidden}
+.logo{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:10px;padding:24px 0;font:650 22px/1 Display,system-ui,sans-serif;text-decoration:none}.logo svg{width:30px;--rose:#1a0f1f;--plum:#ff8fa3}
+.pitch{align-self:center;padding:6vh 0 10vh}h1{font-size:clamp(40px,5.4vw,76px);margin-bottom:22px}.pitch p{font-size:20px;max-width:34ch}
+.climb{list-style:none;height:min(62vh,520px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1vw;align-items:end;align-self:end}
+.climb li{height:100%;display:flex;flex-direction:column;justify-content:end}.climb i{height:calc(var(--h)*78%);background:var(--plum);border-radius:14px 14px 0 0}
+.drawing{display:block;width:124%;margin:0 -12% -1px;flex:none;aspect-ratio:120/109;overflow:visible}
+.ground{fill:var(--g)}.cast{fill:#1a0f1f;opacity:.22}.m{fill:var(--m)}.s{fill:color-mix(in srgb,var(--m) 74%,#3a1236)}.l{fill:color-mix(in srgb,var(--m) 35%,#fff)}.w{fill:#fff5f3}.k{fill:#2c1b36}.soft{opacity:.45}.line.w,.line.k,.line.l{fill:none;stroke-width:3;stroke-linecap:round}.line.w{stroke:#fff5f3}.line.k{stroke:#2c1b36}.line.l{stroke:color-mix(in srgb,var(--m) 35%,#fff)}.line.thick{stroke-width:6}
+.founder{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(56px,9vw,110px) var(--pad)}
+.mark{display:grid;place-items:center;width:clamp(110px,16vw,200px);aspect-ratio:1;border-radius:22%;background:#c9b5ec;color:var(--plum);font:650 clamp(44px,6.5vw,84px)/1 Display,system-ui,sans-serif;letter-spacing:-.04em}
+.founder h2{font-size:clamp(34px,4.6vw,60px)}.founder p{color:var(--soft);font-size:20px;margin-top:10px}.founder a{color:var(--rose)}
+.how{background:#261830;padding:clamp(48px,7vw,88px) var(--pad);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 6vw}
+.how h2{font-size:clamp(26px,2.6vw,36px);margin-bottom:14px}.how p{color:var(--soft);max-width:46ch}.how a{color:var(--ink)}
+@media(max-width:760px){.hero,.how{grid-template-columns:minmax(0,1fr)}.pitch{padding:3vh 0 5vh}.climb{height:270px;gap:8px}.founder{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
-<h1>About Scalespy</h1>
-<p>Scalespy is a new project from the Netherlands. We are building a paid tool that helps people in ecommerce see which online stores are growing, using public information about products, prices and ads.</p>
-<p>The product is still in development. We are starting with stores in the Netherlands, Germany and the United Kingdom.</p>
-<h2>Kaan Arslan</h2>
-<p>Founder of Scalespy. Contact: <a href="mailto:info@scalespy.online">info@scalespy.online</a></p>
-<h2>How we collect data</h2>
-<p>We read public store pages at a low pace, follow each store's robots.txt and collect no customer details. Store owners can <a href="/bot/">read about our bot and opt out</a>.</p>
+<header class="hero">
+<a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="12" fill="var(--rose)"/><path d="m23 23 7 7" stroke="var(--rose)" stroke-width="5" stroke-linecap="round"/><path d="M8 15h3v5H8Zm5-4h3v9h-3Zm5-4h3v13h-3Z" fill="var(--plum)"/></svg>Scalespy</a>
+<div class="pitch"><h1>We show which online stores are growing</h1>
+<p>Scalespy is a new project from the Netherlands: a paid tool for people in ecommerce, built on public information about products, prices and ads.</p></div>
+<ol class="climb" aria-hidden="true"><li style="--h:0.22"><svg class="drawing bare" viewBox="0 0 120 109" role="img" aria-label="Lip Balm Coral" style="--m:#ff7d6b;--g:#fbe0d2"><g transform="translate(0 0)"><path class="k" d="M42 62h36v46H42Z"></path><path class="w" d="M46 50h28v14H46Z"></path><path class="m" d="M48 50V26c0-8 20-16 24-12v36Z"></path><path class="s" d="M64 18c4-3 7-5 8-4v36h-8Z"></path><path class="l line" d="M50 72v28"></path></g></svg><i></i></li><li style="--h:0.34"><svg class="drawing bare" viewBox="0 0 120 109" role="img" aria-label="Everyday Cap Olive" style="--m:#8d9350;--g:#f1d9c4"><g transform="translate(0 28.0)"><path class="m" d="M22 70c0-48 66-50 70-6v10H22Z"></path><path class="s" d="M58 30c26-2 34 20 34 34v10H72c0-18-4-34-14-44Z"></path><path class="k" d="M70 68c22-2 40 4 42 14-14-4-28-6-46-4Z"></path><circle class="s" cx="57" cy="30" r="4"></circle><path class="l line" d="M57 32c-12 8-18 22-18 40"></path></g></svg><i></i></li><li style="--h:0.45"><svg class="drawing bare" viewBox="0 0 120 109" role="img" aria-label="Scented Candle Cream" style="--m:#f3e6cf;--g:#b5495f"><g transform="translate(0 0)"><path class="l" d="M60 8c12 14 8 24 0 24s-12-10 0-24Z"></path><path class="k line" d="M60 28v14"></path><path class="m" d="M30 42h60v56c0 6-4 10-10 10H40c-6 0-10-4-10-10Z"></path><path class="s" d="M76 42h14v56c0 6-4 10-10 10H70c4-4 6-6 6-10Z"></path><path class="w" d="M40 60h30v26H40Z"></path><path class="k line" d="M47 70h16M47 77h9"></path></g></svg><i></i></li><li style="--h:0.6"><svg class="drawing bare" viewBox="0 0 120 109" role="img" aria-label="Studio Headphones Lilac" style="--m:#b9a3e0;--g:#40285a"><g transform="translate(0 11.0)"><path class="ring s" d="M22 74V58c0-52 76-52 76 0v16"></path><path class="m" d="M14 62c0-6 20-8 22 0v34c-2 8-22 6-22 0ZM84 62c2-8 22-6 22 0v34c0 6-20 8-22 0Z"></path><path class="k" d="M32 60h8v38h-8ZM80 60h8v38h-8Z"></path></g></svg><i></i></li><li style="--h:0.78"><svg class="drawing bare" viewBox="0 0 120 109" role="img" aria-label="Oversized Hoodie Rust" style="--m:#c4583a;--g:#f3d3b8"><g transform="translate(0 8)"><path class="m" d="M38 34 20 48 12 88l14 4 8-26v36h52V66l8 26 14-4-8-40-18-14Z"></path><path class="s" d="M86 66v36H70V34l12 0 18 14 8 40-14 4Z"></path><path class="k" d="M42 36c2-18 34-18 36 0-6 14-30 14-36 0Z"></path><path class="s" d="M46 80h28l5 16H41Z"></path><path class="w line" d="M54 46v14M66 46v14"></path></g></svg><i></i></li></ol>
+</header>
+<main>
+<section class="founder"><div class="mark" aria-hidden="true">KA</div>
+<div><h2>Kaan Arslan</h2><p>Founder of Scalespy</p><p><a href="mailto:info@scalespy.online">info@scalespy.online</a></p></div></section>
+<section class="how"><div><h2>Where we are now</h2><p>The product is still in development. We are starting with stores in the Netherlands, Germany and the United Kingdom.</p></div>
+<div><h2>How we collect data</h2><p>We read public store pages at a low pace, follow each store's robots.txt and collect no customer details. Store owners can <a href="/bot/">read about our bot and opt out</a>.</p></div></section>
+</main>
 </body>
 </html>
